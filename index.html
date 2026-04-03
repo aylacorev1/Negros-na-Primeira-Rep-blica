@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Negros na Primeira República</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #020617, #1e293b);
+      animation: fadeIn 2s ease;
+    }
+
+    header h1 { font-size: 3rem; }
+    header p { margin-top: 10px; color: #94a3b8; }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #38bdf8;
+      border-radius: 12px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover { transform: scale(1.1); }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15,23,42,0.9);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav a { color: #38bdf8; text-decoration: none; }
+    nav a:hover { color: #facc15; }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s;
+    }
+
+    section.show { opacity: 1; transform: translateY(0); }
+
+    h2 { color: #38bdf8; margin-bottom: 20px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+    }
+
+    .card:hover::before { transform: translateX(100%); transition: 0.8s; }
+    .card:hover { transform: scale(1.05); }
+
+    img { width: 100%; border-radius: 10px; margin-top: 10px; }
+
+    #map { height: 400px; border-radius: 15px; margin-top: 15px; }
+
+    .timeline {
+      border-left: 3px solid #38bdf8;
+      padding-left: 20px;
+    }
+
+    .timeline div {
+      margin-bottom: 20px;
+    }
+
+    .quiz button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .quiz button:hover { background: #0ea5e9; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 600px) {
+      header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Negros na Primeira República</h1>
+  <p>História, resistência e desigualdade no Brasil</p>
+  <a href="#sobre" class="btn">Explorar</a>
+</header>
+
+<nav>
+  <a href="#sobre">Sobre</a>
+  <a href="#temas">Temas</a>
+  <a href="#timeline">Linha do Tempo</a>
+  <a href="#mapa">Mapa</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<section id="sobre">
+  <h2>Sobre</h2>
+  <div class="grid">
+    <div class="card"><p>Após a abolição da escravidão em 1888, a população negra foi deixada sem apoio do Estado.</p></div>
+    <div class="card"><p>A Lei Áurea não garantiu moradia, educação ou trabalho aos negros libertos.</p></div>
+    <div class="card"><p>Muitos passaram a viver em condições precárias.</p></div>
+    <div class="card"><p>Isso contribuiu para o surgimento das favelas.</p></div>
+    <div class="card"><p>Houve forte discriminação racial.</p></div>
+    <div class="card"><p>Práticas culturais foram criminalizadas.</p></div>
+    <div class="card"><p>A população negra resistiu.</p></div>
+    <div class="card"><p>A cultura afro-brasileira foi essencial.</p></div>
+    <div class="card"><p>Terreiros ajudaram comunidades.</p></div>
+    <div class="card"><p>O racismo estrutural se consolidou.</p></div>
+    <div class="card"><p>A resistência formou a cultura brasileira.</p></div>
+    <div class="card"><p>Esse período explica desigualdades atuais.</p></div>
+  </div>
+</section>
+
+<section id="temas">
+  <h2>Temas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Exclusão</h3>
+      <img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443625128689694/images.jfif?ex=69d06ff8&is=69cf1e78&hm=c9cca1cc4a8afde89e862ab42ea3da833cd0128e3095e7c0fa76ef8d32a2c5f6&">
+    </div>
+    <div class="card">
+      <h3>Resistência</h3>
+      <img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443624323121182/images_3.jfif?ex=69d06ff8&is=69cf1e78&hm=48fbf805d929da7fbb92a499cd2e50887a40e3ca6c0329f3d3040f6535187e60&">
+    </div>
+    <div class="card">
+      <h3>Favelas</h3>
+      <img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443497789620244/download.jfif?ex=69d06fda&is=69cf1e5a&hm=179761a0ac51e51892a51a88a4aeb3956c42f32b047ed200235d90dee9dacbf4&">
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Linha do Tempo</h2>
+  <div class="timeline">
+    <div><strong>1888:</strong> Abolição da escravidão</div>
+    <div><strong>1889:</strong> Proclamação da República</div>
+    <div><strong>1900+:</strong> Crescimento das favelas</div>
+  </div>
+</section>
+
+<section id="mapa">
+  <h2>Mapa</h2>
+  <div id="map"></div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz</h2>
+  <div class="quiz" id="quiz-container"></div>
+</section>
+
+<section>
+  <h2>Conclusão</h2>
+  <div class="card">
+    <p>A Primeira República no Brasil foi marcada por desigualdades profundas.</p>
+    <p>Após a abolição, não houve inclusão social dos negros.</p>
+    <p>O Estado não ofereceu apoio necessário.</p>
+    <p>A população negra foi marginalizada.</p>
+    <p>Muitos viveram em condições precárias.</p>
+    <p>Sem acesso à educação e trabalho digno.</p>
+    <p>As favelas começaram a surgir nesse contexto.</p>
+    <p>O racismo estrutural se fortaleceu.</p>
+    <p>A discriminação era constante.</p>
+    <p>Negros eram excluídos da sociedade.</p>
+    <p>Práticas culturais foram criminalizadas.</p>
+    <p>A capoeira foi proibida por lei.</p>
+    <p>Mesmo assim, houve resistência.</p>
+    <p>A cultura afro-brasileira resistiu.</p>
+    <p>A música foi forma de expressão.</p>
+    <p>A religião manteve tradições vivas.</p>
+    <p>Os terreiros foram espaços de apoio.</p>
+    <p>As irmandades ajudaram comunidades.</p>
+    <p>A solidariedade foi essencial.</p>
+    <p>A identidade negra foi preservada.</p>
+    <p>Houve luta por direitos.</p>
+    <p>A resistência foi contínua.</p>
+    <p>Mesmo com dificuldades, houve avanços.</p>
+    <p>O preconceito ainda persistia.</p>
+    <p>As desigualdades aumentaram.</p>
+    <p>A sociedade era excludente.</p>
+    <p>Os negros enfrentaram muitas barreiras.</p>
+    <p>Mas nunca deixaram de resistir.</p>
+    <p>A cultura brasileira foi influenciada.</p>
+    <p>A contribuição negra é fundamental.</p>
+    <p>A história precisa ser valorizada.</p>
+    <p>O passado explica o presente.</p>
+    <p>O racismo ainda existe hoje.</p>
+    <p>A luta continua na atualidade.</p>
+    <p>A educação é essencial para mudança.</p>
+    <p>Valorizar a diversidade é importante.</p>
+    <p>A igualdade deve ser buscada.</p>
+    <p>O respeito precisa prevalecer.</p>
+    <p>Construir um futuro melhor é necessário.</p>
+    <p>A história da resistência inspira gerações.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443497181450321/download_1.jfif?ex=69d06fda&is=69cf1e5a&hm=72206c88e114471ca714df60dc4620469c615185e00a9983051c053bb5e80077&"></div>
+    <div class="card"><img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443497500086352/download_2.jfif?ex=69d06fda&is=69cf1e5a&hm=0bbf033fbb6c85ebd05d883374afdb5250d0d622d988e4c89154f62238f9dd4f&"></div>
+    <div class="card"><img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443624025587762/images_2.jfif?ex=69d06ff8&is=69cf1e78&hm=04a310a0b86bb01ff6af6ed220394989e47632d21dae5ce6c01135cf34c978df&"></div>
+    <div class="card"><img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489443624742686861/images_4.jfif?ex=69d06ff8&is=69cf1e78&hm=a059ac0889dc2e4f4e988fdae2e2bcb67446199b08cecd3d73d05e98997a3f46&"></div>
+    <div class="card"><img src="https://cdn.discordapp.com/attachments/1477747348879708310/1489444752943222817/images_5.jfif?ex=69d07105&is=69cf1f85&hm=fae050a0d4fc1c5c17910c5e41110a5148e52e75756848de3981dae66d168b21&"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Projeto de História</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+  window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100) sec.classList.add("show");
+    });
+  });
+
+  var map = L.map('map').setView([-14.2, -51.9], 4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+  L.marker([-22.9, -43.2]).addTo(map).bindPopup('Rio de Janeiro');
+  L.marker([-12.97, -38.50]).addTo(map).bindPopup('Salvador');
+  L.marker([-23.55, -46.63]).addTo(map).bindPopup('São Paulo');
+
+  const perguntas = [
+    { pergunta: "Os negros receberam apoio após a abolição?", opcoes: ["Sim", "Não"], correta: 1 },
+    { pergunta: "Qual foi forma de resistência?", opcoes: ["Capoeira", "Fábricas"], correta: 0 }
+  ];
+
+  let atual = 0, pontos = 0;
+
+  function mostrarPergunta() {
+    const q = perguntas[atual];
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = `<p>${q.pergunta}</p>` +
+      q.opcoes.map((op, i) => `<button onclick="responder(${i})">${op}</button>`).join('');
+  }
+
+  function responder(i) {
+    if(i === perguntas[atual].correta) {
+      pontos++;
+      alert("Correto!");
+    } else {
+      alert("Errado!");
+    }
+    atual++;
+    if(atual < perguntas.length) mostrarPergunta();
+    else document.getElementById("quiz-container").innerHTML = `<h3>Pontuação: ${pontos}</h3>`;
+  }
+
+  mostrarPergunta();
+</script>
+
+</body>
+</html>
